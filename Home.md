@@ -10,4 +10,4 @@ This wiki provides documentation on the plugin infrastructure of the [CodeFeedr 
 ### Table of contents
 - Home
 - Getting Started
-- Examples Sources
+- [Examples Sources](wiki/Example-Sources)
