@@ -8,3 +8,6 @@
 This wiki provides documentation on the plugin infrastructure of the [CodeFeedr project](https://codefeedr.github.io/).
 
 ### Table of contents
+- Home
+- Getting Started
+- Examples Sources
