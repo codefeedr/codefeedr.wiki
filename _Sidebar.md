@@ -1,3 +1,4 @@
 - [Home](wiki/Home)
 - [Getting Started](wiki/Getting-Started)
     - [Example Sources](wiki/Example-Sources)
+- [Key Manager](wiki/key-manager)
