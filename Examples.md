@@ -1,5 +1,31 @@
 This sections offers some examples for creating a simple pipeline.
+### WordCount
+```scala
+class MyJob extends Job[StringType] {
+  override def main(source: DataStream[StringType]): Unit = {
+    source
+      .map { item => (item.value, 1) }
+      .keyBy(0)
+      .sum(1)
+      .print()
+  }
 
-### WordCount without buffer
-### WordCount with Kafka buffer
+}
+
+object Main {
+  def main(args: Array[String]): Unit = {
+    new PipelineBuilder()
+      .append(new StringSource("Simple WordCount example"))
+      .append(new MyJob())
+      .build()
+      .start(args)
+  }
+}
+```
+To add Kafka as a buffer simple change the BufferType and add a Kafka broker:
+```scala
+pipelineBuilder
+  .setBufferType(BufferType.Kafka)
+  .setBufferProperty(KafkaBuffer.HOST, "localhost:9092")
+```
 
