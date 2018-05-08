@@ -1,6 +1,8 @@
 This sections offers some examples for creating a simple pipeline.
 ### WordCount
 ```scala
+case class StringType(value: String) extends PipelineItem
+
 class MyJob extends Job[StringType] {
   override def main(source: DataStream[StringType]): Unit = {
     source
