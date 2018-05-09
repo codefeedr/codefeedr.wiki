@@ -1,5 +1,7 @@
 - [Home](Home)
 - [Getting Started](Getting-Started)
+- [Pipeline](pipeline)
+  - [Building](pipeline-building)
 - [Example Sources](Example-Sources)
 - [Key Manager](key-manager)
   - [Redis](redis-key-manager)
