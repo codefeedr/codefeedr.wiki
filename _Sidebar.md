@@ -1,5 +1,8 @@
 - [Home](Home)
 - [Getting Started](Getting-Started)
+  - [Setup](setup)
+  - [Example](examples)
+  - [How to run](how-to-run)
 - [Pipeline](pipeline)
   - [Building](pipeline-building)
 - [Example Sources](Example-Sources)
