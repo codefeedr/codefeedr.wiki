@@ -5,6 +5,7 @@
   - [How to run](how-to-run)
 - [Pipeline](pipeline)
   - [Building](pipeline-building)
-- [Example Sources](Example-Sources)
 - [Key Manager](key-manager)
   - [Redis](redis-key-manager)
+- [Plugins](plugins)
+  - [GitHub](github-plugin)
