@@ -5,6 +5,8 @@
   - [How to run](how-to-run)
 - [Pipeline](pipeline)
   - [Building](pipeline-building)
+  - [Buffers](buffers)
+  - [Configuration](configuration)
 - [Key Manager](key-manager)
   - [Redis](redis-key-manager)
 - [Plugins](plugins)
