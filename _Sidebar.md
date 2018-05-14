@@ -6,7 +6,7 @@
 - [Pipeline](pipeline)
   - [Building](pipeline-building)
   - [Buffers](buffers)
-  - [Configuration](configuration)
+    - [Kafka](buffers#kafkabuffer)
 - [Key Manager](key-manager)
   - [Redis](redis-key-manager)
 - [Plugins](plugins)
