@@ -36,7 +36,8 @@ pipelineBuilder
 
 ## How To Run
 Currently three ways of running is supported.
-- Mock: Each plugin is pipelined into **one** Flink job, no buffer is used (**Note**: A DAG pipeline is not supported).
+- Mock: Each plugin is pipelined into **one** Flink job, no buffer is used.
+    **Note**: A DAG pipeline is not supported.
 - Local: Each plugin is run in one Flink execution environment, however a buffer is used.
 - Cluster:
 
