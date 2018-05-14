@@ -1,5 +1,5 @@
 - [Home](Home)
-  -[What is CodeFeedr](Home#what-is-codefeedr)
+  - [What is CodeFeedr](Home#what-is-codefeedr)
 - [Getting Started](Getting-Started)
   - [Setup](Getting-Started#setup)
   - [Example](Getting-Started#examples)
