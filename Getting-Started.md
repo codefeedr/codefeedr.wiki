@@ -33,6 +33,8 @@ pipelineBuilder
   .setBufferType(BufferType.Kafka)
   .setBufferProperty(KafkaBuffer.HOST, "localhost:9092")
 ```
+This flow of this simple pipeline with Kafka as buffer is visualized in the figure below.
+<p align="center"><img src="https://i.imgur.com/JJWxnG2.png" width="600"></p>
 
 ## How To Run
 Currently three running modes are supported.
