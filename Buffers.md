@@ -1,7 +1,7 @@
-## 
+Between each plugin (PipelineObject) a buffer is added. These buffers are necessary to allow a directed acylic graph as pipeline where a plugin might read from multiple other plugins (using this buffer). Currently only a [Kafka](https://kafka.apache.org/) buffer is supported.  
 ## KafkaBuffer
 ### Serialization
-Before data is send to the Kafka buffer it is serialized. Currently we offer two ways of serializing: [JSON](https://www.json.org/) and [Avro](https://avro.apache.org/). This can be configured through the buffer properties: `pipeline.setBufferProperty(KafkaBuffer.SERIALIZER, Serializer.AVRO)`. Default serializer is JSON. 
+Before data is send to the Kafka buffer it is serialized. Currently we offer two ways of serializing: [JSON](https://www.json.org/) and [Avro](https://avro.apache.org/). This can be configured through the buffer properties: `pipeline.setBufferProperty(KafkaBuffer.SERIALIZER, Serializer.AVRO)`. The default serializer is JSON. 
 
 We recommend to use the Avro serializer since the data is compressed and send in binary. However, for debugging purposes you might want to use JSON since it offers readability.
 
