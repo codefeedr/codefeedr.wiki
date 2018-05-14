@@ -1,8 +1,3 @@
-## Contents
-- [Setup](#setup)
-- [Examples](#examples)
-- [How To Run](#how-to-run)
-
 ## Setup
 
 ## Examples
@@ -45,3 +40,4 @@ Currently three ways of running is supported.
 - Local: Each plugin is run in one Flink execution environment, however a buffer is used.
 - Cluster:
 
+It can be started from the code using `pipeline.runMock()`, `pipeline.runLocal()` or `pipeline.runClustered()`. 
