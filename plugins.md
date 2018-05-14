@@ -17,6 +17,8 @@ case class RSSItem(title: String,
                   ) extends PipelineItem
 ```
 
+A simple example job that creates a RSS source which polls every second and prints the result can be created as follows
+
 ```scala
 object Main{	
   def main(args: Array[String]): Unit = {
