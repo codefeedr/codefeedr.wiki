@@ -10,4 +10,6 @@
 - [Key Manager](key-manager)
   - [Redis](redis-key-manager)
 - [Plugins](plugins)
-  - [GitHub](github-plugin)
+  - [GitHub](plugins#github)
+  - [RSS](plugins#rss)
+  - [Apache Access Logs](plugins#apache-access-logs)
