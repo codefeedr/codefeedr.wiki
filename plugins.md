@@ -1,7 +1,7 @@
 ## Github
 
 ## RSS
-The RSS source takes as parameters: A string with the url and an integer with the polling interval in milliseconds
+The RSS source has the following constructor:
 ```scala
 class RSSSource(url: String, pollingInterval: Int) extends Source[RSSItem] {...}
 ```
@@ -11,7 +11,7 @@ It streams the RSS feed as RSSItems. These look like this:
 ```scala
 case class RSSItem(title: String,
                    category: String,
-                   link: String, // URL,
+                   link: String
                    pubDate: LocalDateTime,
                    guid: String
                   ) extends PipelineItem
@@ -39,3 +39,19 @@ class MyRSSJob extends Job[RSSItem] {
 ```
 
 ## Apache Access Logs
+
+The Apache Log Source has the following construcor:
+
+```scala
+````
+
+It stream the log in ApacheAccessLogItems:
+```scala
+case class ApacheAccessLogItem(ipAdress: String,
+                               date: LocalDateTime,
+                               request: String,
+                               status: Int,
+                               amountOfBytes: Int,
+                               referer: String,
+                               userAgent: String) extends PipelineItem
+```
