@@ -10,6 +10,7 @@
 - [Key Manager](key-manager)
   - [Redis](redis-key-manager)
 - [Plugins](plugins)
+  - [Writing your own Sources](Writing-Your-Own-Sources)
   - [Examples](Plugin-Examples)
     - [GitHub](Plugin-Examples#github)
     - [RSS](Plugin-Examples#rss)
