@@ -1,7 +1,7 @@
 - [Home](Home)
 - [Getting Started](Getting-Started)
   - [Setup](setup)
-  - [Example](examples)
+  - [Example](Getting-Started#examples)
   - [How to run](how-to-run)
 - [Pipeline](pipeline)
   - [Building](pipeline-building)
