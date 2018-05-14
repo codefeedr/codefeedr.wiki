@@ -1,7 +1,7 @@
 ## Sources
-When you create a source for the CodeFeedr plugin framework you need to extend our Source[T] class with as generic type a case class that represents the objects the source will be creating.
+When you create a source for the CodeFeedr plugin framework you need to extend our `Source[T]` class with as generic type a case class that represents the objects the source will be creating.
 
-Here we have created a source which streams very simple items. They only have a title, a timestamp and a value that is a string. 
+Here we have created a source which streams simple items. They only have a title, a timestamp and a value that is a string. 
 
 ```scala
 case class ExampleItem(title: String, timestamp: Date, value: String) extends PipelineItem
