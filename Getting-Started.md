@@ -1,8 +1,3 @@
-## Contents
-- [Setup](#setup)
-- [Examples](#examples)
-- [How To Run](#how-to-run)
-
 ## Setup
 
 ## Examples
@@ -40,3 +35,10 @@ pipelineBuilder
 ```
 
 ## How To Run
+Currently three running modes are supported.
+- Mock: Each plugin is pipelined into **one** Flink job, no buffer is used.
+    **Note**: A DAG pipeline is not supported in this mode.
+- Local: Each plugin is run in one Flink execution environment, however a buffer is used.
+- Cluster:
+
+It can be started from the code using `pipeline.runMock()`, `pipeline.runLocal()` or `pipeline.runClustered()`
