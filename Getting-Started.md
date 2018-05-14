@@ -20,7 +20,7 @@ class MyJob extends Job[StringType] {
 object Main {
   def main(args: Array[String]): Unit = {
     new PipelineBuilder()
-      .append(new StringSource("Simple WordCount example"))
+      .append(new StringSource("Simple WordCount example example"))
       .append(new MyJob())
       .build()
       .start(args)
