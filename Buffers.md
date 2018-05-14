@@ -1,7 +1,7 @@
 ## 
 ## KafkaBuffer
 ### Configuration
-In the Table below you can find the properties you can set for a Kafka buffer. The specific properties of a Kafka consumer/producer can be found in the [Flink](https://ci.apache.org/projects/flink/flink-docs-release-1.4/dev/connectors/kafka.html) and [Kafka](https://kafka.apache.org/documentation/#consumerconfigs) documentation.
+In the Table below you can find the properties you can set for a Kafka buffer. Specific properties of a Kafka consumer/producer can be found in the [Flink](https://ci.apache.org/projects/flink/flink-docs-release-1.4/dev/connectors/kafka.html) and [Kafka](https://kafka.apache.org/documentation/#consumerconfigs) documentation.
 
 |               Name              | Description                                                                              |       Possible values      |
 |:-------------------------------:|------------------------------------------------------------------------------------------|:--------------------------:|
