@@ -28,7 +28,13 @@ class ExampleItemSource(url: String,
     isRunning = false
   }
 
-  override def run(ctx: SourceFunction.SourceContext[ExampleItem]): Unit = {...}
+  override def run(ctx: SourceFunction.SourceContext[ExampleItem]): Unit = {
+    while (isRunning) {
+      val item: ExampleItem = getExampleItemFromURL(url)
+      ctx.collect(item)
+      Thread.sleep(pollingInterval)
+    }
+  }
 ```
 
 ## Transforms
