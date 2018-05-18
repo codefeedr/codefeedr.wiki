@@ -1,4 +1,6 @@
-## Github
+## GitHub
+GitHub currently has the following stages:
+ - **GitHubEventsInput**: reads events from the '/event' endpoint of GitHub. Per poll often around +- 300 events are included. In the constructor you can set: `numOfPolls` to specify the amount of polls before it stops (-1 for unbounded), `waitTime` to specify the amount of milliseconds it should wait before doing a new poll (make sure choose a wait time based on the amount of keys/request you have available. If you want to make use of keys, just configure a [KeyManager](#key-manager) and this InputStage will use it. 
 
 ## RSS
 The RSS source has the following constructor:
