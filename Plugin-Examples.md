@@ -1,5 +1,5 @@
 ## GitHub
-**Note:** GitHub stages currently work only with JSON serialization.
+**Note:** GitHub stages currently only works with JSON serialization.
 
 The GitHub plugin has several stages. In the section below each stage will be discussed and lastly some sample pipelines will be discussed.
 
