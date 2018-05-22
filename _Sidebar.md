@@ -16,3 +16,4 @@
     - [GitHub](Plugin-Examples#github)
     - [RSS](Plugin-Examples#rss)
     - [Apache Access Logs](Plugin-Examples#apache-access-logs)
+- [Examples][Examples]
