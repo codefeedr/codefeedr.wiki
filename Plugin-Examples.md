@@ -13,6 +13,9 @@ Reads events from the '/event' endpoint of GitHub. Per poll often around +- 300 
 
 **Note**: this stage makes use of the [KeyManager](#key-manager). Make sure to configure it properly with the keys you want to use for this stage. 
 
+#### GitHubEventToPushEvent
+This stage reads from the event timeline and filters it into a push-event stream. 
+
 ### Sample pipelines
 In this section some sample pipelines will be discussed.
  
