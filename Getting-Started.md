@@ -1,12 +1,13 @@
 ## Setup
+To use the framework import the following dependency in your project: 
 
-## Examples
-This sections offers some examples for creating a simple pipeline.
+## Example
+This sections offers some examples for creating a simple plugin. 
 ### WordCount
 ```scala
 case class StringType(value: String) extends PipelineItem
 
-class MyJob extends Job[StringType] {
+class SimpleOutput extends OutputStage[StringType] {
   override def main(source: DataStream[StringType]): Unit = {
     source
       .map { item => (item.value, 1) }
@@ -41,6 +42,6 @@ Currently three running modes are supported.
 - Mock: Each plugin is pipelined into **one** Flink job, no buffer is used.
     **Note**: A DAG pipeline is not supported in this mode.
 - Local: Each plugin is run in one Flink execution environment, however a buffer is used.
-- Cluster:
+- Cluster: TODO
 
 It can be started from the code using `pipeline.runMock()`, `pipeline.runLocal()` or `pipeline.runClustered()`
