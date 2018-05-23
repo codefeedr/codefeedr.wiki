@@ -22,3 +22,16 @@ val pipeline = new PipelineBuilder()
 
 pipeline.startLocal()
 ```
+
+Writing to mongoDB is just as easy. Lets write to an external server:
+
+```scala
+case class Event(name: String, eventType: String)
+
+val pipeline = new PipelineBuilder()
+  .append(new InputStream())
+  .append(new MongoOutputStage[Event]("bigDb", "events", "mongodb://myserver.org:5000))
+  .build()
+
+pipeline.startLocal()
+```
