@@ -14,7 +14,7 @@ A simple example of an InputStage:
 case class SimpleData(str: String) extends PipelineItem
 
 class SimpleInputStage(stageAttributes: StageAttributes = StageAttributes()) 
-                       extends InputStage[String](stageAttributes) {
+                       extends InputStage[SimpleData](stageAttributes) {
 
   override def main(): DataStream[String] = {
     pipeline
@@ -24,7 +24,27 @@ class SimpleInputStage(stageAttributes: StageAttributes = StageAttributes())
 }
 ```
 ### TransformStage
+In the TransformStage data is read from 1 or more stages, transformed using a Flink job and then outputted to the other stages. Currently up until 4 inputs are supported for a TransformStage (simply suffix it with #inputs, e.g. `TransformStage3`). 
+
+A simple example of a TransformStage: 
+```scala
+case class SimpleData(str: String) extends PipelineItem
+case class SimpleDataReduce(str: String, amount: Int) extends PipelineItem
+
+class SimpleTransformStage(stageAttributes: StageAttributes = StageAttributes()) 
+                       extends TransformStage[SimpleData, SimpleDataReduce](stageAttributes) {
+
+  override def transform(input: DataStream[SimpleData): DataStream[SimpleDataReduce] = {
+    input.map(x => (x.str, 1)
+         .keyBy(0)
+         .sum(1)
+         .map(x => SimpleDataReduce(x._1, x._2))
+  }
+}
+```
 ### OutputStage
+In the OutputStage data is read from 1 or more stages and then transformed using a Flink job. Currently up until 4 inputs are supported for a OutputStage (simply suffix it with #inputs, e.g. `OutputStage3`). 
+
 ### Create Your Own Stage
 In order to create your own stage, consider the following:
 - The input and output case classes should extend **PipelineItem**. 
@@ -40,23 +60,24 @@ The PipelineBuilder is used to create a pipeline of stages. Next to that, it all
 ```scala
  new PipelineBuilder()
       .setBufferType(BufferType.Kafka)
-      .append(new SimpleStage1())
-      .append(new SimpleStage2())
-      .append(new SimpleStage3())
+      .append(new SimpleInputStage())
+      .append(new SimpleTransformStage())
+      .append(new SimpleOutputStage())
       .build()
 ```
-This will create and connect the stages like this: `SimpleStage1 -> SimpleStage2 -> SimpleStage3` using Kafka as buffer in between. If you want to create more complex pipelines ([DAG's](https://en.wikipedia.org/wiki/Directed_acyclic_graph) are supported) make use of `edge` instead of `append`. The example above can be recreated using `edge` like this:
+This will create and connect the stages like this: `SimpleInputStage -> SimpleTransformStage -> SimpleOutputStage` using Kafka as buffer in between. If you want to create more complex pipelines ([DAG's](https://en.wikipedia.org/wiki/Directed_acyclic_graph) are supported) make use of `edge` instead of `append`. The example above can be recreated using `edge` like this:
 ```scala
- val stage2 = new SimpleStage2()
+ val stage2 = new SimpleTransformStage()
 
  new PipelineBuilder()
    .setBufferType(BufferType.Kafka)
-   .edge(new SimpleStage1(), stage2)
-   .edge(stage2, new SimpleStage3())
+   .edge(new SimpleInputStage(), stage2)
+   .edge(stage2, new SimpleOutputStage())
    .build()
 ```
 **Note:** Type-safety is **NOT** guaranteed in between stages. E.g. if Stage1 outputs type `A` and Stage2 reads from Stage1, Stage2 is not explicitly required to have `A` as input type. As long as the serialization framework will support the conversion (if you remove fields, this is often supported)  or the type is the same, it will not give problems. 
 
+### Start the pipeline
 If the Pipeline is properly build using the PipelineBuilder, it can be started in three modes:
 - mock: creates one Flink `DataStream` of all the stages and runs it without buffer. Only works for **sequential** pipelines.
 - local: start all stages in different threads.
