@@ -2,7 +2,7 @@
 To use the framework import the following dependency in your project: 
 
 ## Example
-This sections offers some examples for creating a simple plugin. 
+This sections offers some examples for creating a simple pipeline. To create more complex pipelines, see the (pipeline section)[#pipeline].
 ### WordCount
 ```scala
 case class StringType(value: String) extends PipelineItem
