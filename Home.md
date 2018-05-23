@@ -1,8 +1,10 @@
 <p align="center"><img src="https://github.com/joskuijpers/bep_codefeedr/blob/master/logo.png" width="300px"/></p>
 
 - - - -
-## What is CodeFeedr
 This wiki provides documentation on the plugin infrastructure of the [CodeFeedr project](https://codefeedr.github.io/). Next to that, we provide information to create plugins yourself. 
+
+## What is CodeFeedr
+TODO
 
 ## Table of contents
 - [Home](Home)
