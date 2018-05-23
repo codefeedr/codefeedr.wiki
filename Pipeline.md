@@ -6,6 +6,7 @@ Each pipeline consists of multiple stages. Currently there are three types of st
 - TransformStage: retrieves from or 1 or more stages and writes to 1 or more stages.
 - OutputStage: retrieves from 1 or more stages but does not write to any stages
 
+Stages are linked to each other through [buffers](#buffers)
 ### InputStage
 The InputStage will push data into your pipeline using a Flink source. To retrieve the Flink `StreamExecutionEnviroment` use `pipeline.environment`.  
 
@@ -45,6 +46,19 @@ class SimpleTransformStage(stageAttributes: StageAttributes = StageAttributes())
 ### OutputStage
 In the OutputStage data is read from 1 or more stages and then transformed using a Flink job. Currently up until 4 inputs are supported for a OutputStage (simply suffix it with #inputs, e.g. `OutputStage3`). 
 
+A simple example of an OutputStage:
+```scala
+case class SimpleDataReduce(str: String, amount: Int) extends PipelineItem
+
+class SimpleOutputStage(stageAttributes: StageAttributes = StageAttributes()) 
+                       extends OutputStage[SimpleDataReduce](stageAttributes) {
+
+  override def main(input: DataStream[SimpleDataReduce): Unit = {
+    input.print()
+  }
+}
+```
+
 ### Create Your Own Stage
 In order to create your own stage, consider the following:
 - The input and output case classes should extend **PipelineItem**. 
@@ -53,7 +67,9 @@ In order to create your own stage, consider the following:
 - Make sure the stage is **serializable**. This is a Flink requirement. 
 - Overload `StageAttributes` to the stage constructor. **Note** this is only required if you need the StageAttributes for that particular stage.
 
-To have a better understanding take a look at the plugins package which includes multiple (complex) stages.
+Remember that stages run as independent Flink jobs with buffers (like Kafka), this creates overhead. Consider if your stage is worth this overhead instead of combining multiple stages into one stage. 
+
+To have a better understanding of stages take a look at the plugins package which includes multiple (complex) stages.
 
 ## PipelineBuilder
 The PipelineBuilder is used to create a pipeline of stages. Next to that, it allows to set the buffer type (like Kafka), buffer properties and key management.  A simple sequential pipeline can be created like this:
