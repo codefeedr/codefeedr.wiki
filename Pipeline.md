@@ -91,6 +91,11 @@ This will create and connect the stages like this: `SimpleInputStage -> SimpleTr
    .edge(stage2, new SimpleOutputStage())
    .build()
 ```
+This flow of this simple pipeline with Kafka as buffer is visualized as:
+<p align="center"><img src="https://i.imgur.com/cVHploa.png" width="600"></p>
+However the actual architecture of this pipeline can be seen in this figure:
+<p align="center"><img src="https://i.imgur.com/9k4puOS.png" width="600"></p>
+
 **Note:** Type-safety is **NOT** guaranteed in between stages. E.g. if Stage1 outputs type `A` and Stage2 reads from Stage1, Stage2 is not explicitly required to have `A` as input type. As long as the serialization framework will support the conversion (if you remove fields, this is often supported)  or the type is the same, it will not give problems. 
 
 ### Start the pipeline
