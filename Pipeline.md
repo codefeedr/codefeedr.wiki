@@ -92,7 +92,7 @@ This will create and connect the stages like this: `SimpleInputStage -> SimpleTr
    .build()
 ```
 This flow of this simple pipeline with Kafka as buffer is visualized as:
-<p align="center"><img src="https://i.imgur.com/cVHploa.png" width="600"></p>
+<p align="center"><img src="https://i.imgur.com/g4C3AB0.png" width="600"></p>
 However the actual architecture of this pipeline can be seen in this figure:
 <p align="center"><img src="https://i.imgur.com/9k4puOS.png" width="600"></p>
 
