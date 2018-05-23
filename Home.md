@@ -2,7 +2,7 @@
 
 - - - -
 ## What is CodeFeedr
-This wiki provides documentation on the plugin infrastructure of the [CodeFeedr project](https://codefeedr.github.io/).
+This wiki provides documentation on the plugin infrastructure of the [CodeFeedr project](https://codefeedr.github.io/), next to that we provide information to create plugins yourself. 
 
 ## Table of contents
 - [Home](Home)
