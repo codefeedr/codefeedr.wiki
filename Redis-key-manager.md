@@ -22,12 +22,13 @@ When adding a key to Redis, a refresh policy is required:
 When, for example, a key has 1000 calls every day, one would use:
 `limit = 1000, interval = 60 * 60 * 24 * 1000, time = next midnight`
 ```
-targetKey = [root]:[target]
-ZADD [targetKey]:keys [limit] [key]
-ZADD [targetKey]:refreshTime [time] [key]
-HSET [targetKey]:limit [key] [limit]
-HSET [targetKey]:interval [key] [interval]
+ZADD codefeedr:keymanager:[target]:keys [limit] [key]
+ZADD codefeedr:keymanager:[target]:refreshTime [time] [key]
+HSET codefeedr:keymanager:[target]:limit [key] [limit]
+HSET codefeedr:keymanager:[target]:interval [key] [interval]
 ```
+
+The 'codefeedr:keymanager' can be replaced by another path, but this also needs to be configured when using the RedisKeyManager
 
 ### Removing keys
 
