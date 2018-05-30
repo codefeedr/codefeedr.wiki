@@ -9,6 +9,7 @@
     - [Kafka](buffers#kafkabuffer)
   - [Key Manager](key-manager)
     - [Redis](redis-key-manager)
+    - [mongoDB](mongo-key-manager)
 - [Plugins](plugins)
   - [Writing your own plugins](Writing-Your-Own-Plugins)
   - [GitHub](Plugin-Examples#github)
