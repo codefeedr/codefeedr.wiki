@@ -2,7 +2,13 @@ The mongoDB key manager implements the full key manager for mongoDB. It supports
 
 ### Configuring
 
-Configuring the pipeline to use mongoDB is easy. All configuration is optional: by default, the manager looks for a local instance of mongoDB and uses the `codefeedrKeyManager` collection in the database `db`. See the code below to use your own values:
+Configuring the pipeline to use mongoDB is easy. All configuration is optional: by default, the manager looks for a local instance of mongoDB and uses the `codefeedrKeyManager` collection in the database `db`. 
+
+```scala
+val km = new MongoKeyManager()
+```
+
+To use your own values:
 
 ```scala
 val km = new MongoKeyManager("db", "myCollection", "mongodb://server:12345)
